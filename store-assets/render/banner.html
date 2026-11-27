@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1544px; height: 500px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(circle at 18% 20%, #064E3B 0%, #0B1020 55%, #060913 100%);
+    color: #F8FAFC; overflow: hidden; position: relative;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(16, 185, 129, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .wrap {
+    position: relative; z-index: 2; display: flex; align-items: center;
+    justify-content: space-between; height: 100%; padding: 48px 80px; gap: 48px;
+  }
+  .left { max-width: 780px; }
+  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .brand-name { font-size: 30px; font-weight: 800; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #6EE7B7; font-size: 14px; font-weight: 700;
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 16px;
+  }
+  h1 { font-size: 48px; line-height: 1.12; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 14px; }
+  h1 span {
+    background: linear-gradient(90deg, #34D399, #22D3EE);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  p.sub { font-size: 20px; line-height: 1.5; color: #94A3B8; }
+  .card {
+    width: 540px; background: #0F172A; border: 1px solid rgba(52, 211, 153, 0.32);
+    border-radius: 16px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65); overflow: hidden;
+  }
+  .card-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 18px; background: #1E293B; border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 13px; color: #94A3B8; font-family: ui-monospace, monospace;
+  }
+  .code { padding: 18px; font-family: ui-monospace, monospace; font-size: 14px; line-height: 1.7; color: #E2E8F0; }
+  .ok { color: #34D399; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="wrap">
+    <div class="left">
+      <div class="brand">
+        <svg width="52" height="52" viewBox="0 0 256 256">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0F172A" />
+              <stop offset="100%" stop-color="#1E1B4B" />
+            </linearGradient>
+            <linearGradient id="route" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#10B981" />
+              <stop offset="100%" stop-color="#22D3EE" />
+            </linearGradient>
+          </defs>
+          <rect x="10" y="10" width="236" height="236" rx="54" fill="url(#bg)" stroke="#10B981" stroke-opacity="0.45" stroke-width="4" />
+          <circle cx="72" cy="176" r="18" fill="#38BDF8" />
+          <path d="M72 158 C72 96, 184 160, 184 96" fill="none" stroke="url(#route)" stroke-width="20" stroke-linecap="round" />
+          <path d="M156 96 L184 68 L212 96" fill="none" stroke="#10B981" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-name">RouteLoom</span>
+      </div>
+      <div class="badge">● WORDPRESS 6.2–6.7 · PHP 8.1–8.4 · ZERO MYSQL BLOAT</div>
+      <h1>Zero-Bloat <span>301 / 404 Redirect</span> &amp; Migration Manager</h1>
+      <p class="sub">Exact &amp; wildcard redirects, slug-change watcher, pre-save loop guard, 500-entry IP-less 404 ring buffer, and Apache/Nginx static export.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span>ROUTELOOM · STATIC EXPORT</span>
+        <span class="ok">0 DB Queries</span>
+      </div>
+      <div class="code">
+        <div># Apache .htaccess / Nginx Rules</div>
+        <div class="ok">RewriteRule ^old-blog/(.*)$ /articles/$1 [R=301,L]</div>
+        <div>return 301 /pricing-v2;</div>
+        <div style="color:#38BDF8;margin-top:8px">✓ Loop Guard: 0 cycles detected</div>
+        <div style="color:#94A3B8">✓ 404 Ring Buffer: 18/500 slots (IP-less)</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

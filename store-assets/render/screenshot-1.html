@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px; height: 800px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #F0F0F1; color: #1D2327; overflow: hidden;
+  }
+  .wp { display: grid; grid-template-columns: 180px 1fr; height: 800px; }
+  .wp-side { background: #1D2327; color: #F0F0F1; padding: 18px 0; font-size: 13px; }
+  .wp-item { padding: 10px 16px; color: #A7AAAD; }
+  .wp-item.active { background: #2271B1; color: #FFFFFF; font-weight: 700; }
+  .main { padding: 26px 32px; display: flex; flex-direction: column; gap: 18px; }
+  .hdr { display: flex; justify-content: space-between; align-items: center; }
+  .btn { background: #2271B1; color: #fff; padding: 8px 14px; border-radius: 4px; font-weight: 600; font-size: 13px; }
+  .btn-sec { background: #fff; border: 1px solid #8C8F94; color: #2271B1; padding: 7px 13px; border-radius: 4px; font-weight: 600; font-size: 13px; }
+  .card { background: #fff; border: 1px solid #C3C4C7; border-radius: 6px; padding: 18px; }
+  .alert-ok { background: #EDFAEF; border-left: 4px solid #00A32A; padding: 12px 16px; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid #E2E4E7; }
+  th { background: #F6F7F7; font-weight: 700; }
+  .code-pill { background: #E5F5FA; color: #0A4B78; padding: 2px 8px; border-radius: 4px; font-family: ui-monospace, monospace; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wp">
+  <div class="wp-side">
+    <div style="padding:0 16px 16px;font-weight:800;font-size:15px">WordPress Admin</div>
+    <div class="wp-item">Dashboard</div>
+    <div class="wp-item">Posts</div>
+    <div class="wp-item">Pages</div>
+    <div class="wp-item active">⚡ RouteLoom</div>
+    <div class="wp-item" style="padding-left:28px">Redirect Rules</div>
+    <div class="wp-item" style="padding-left:28px">404 Monitor</div>
+    <div class="wp-item" style="padding-left:28px">Server Export</div>
+  </div>
+  <div class="main">
+    <div class="hdr">
+      <div>
+        <h1 style="font-size:22px">RouteLoom — Redirect Rules &amp; Migration</h1>
+        <p style="font-size:13px;color:#50575E">Zero MySQL bloat · Pre-save DFS Loop Guard · 1-Click Simple 301 Redirects CSV Import</p>
+      </div>
+      <div style="display:flex;gap:10px">
+        <span class="btn-sec">Import Simple 301 CSV</span>
+        <span class="btn">+ Add Redirect Rule</span>
+      </div>
+    </div>
+
+    <div class="alert-ok">
+      <strong>✓ Loop Guard Active:</strong> All 12 rules verified cycle-free. Auto-slug watcher is monitoring <code>post_updated</code> events.
+    </div>
+
+    <div class="card">
+      <table>
+        <thead><tr><th>Source Pattern</th><th>Match Type</th><th>Target URL</th><th>Status</th><th>Hits</th></tr></thead>
+        <tbody>
+          <tr><td><code>/old-pricing</code></td><td>Exact</td><td><code>/pricing</code></td><td><span class="code-pill">301</span></td><td>1,420</td></tr>
+          <tr><td><code>/blog/*</code></td><td>Wildcard</td><td><code>/articles/$1</code></td><td><span class="code-pill">301</span></td><td>892</td></tr>
+          <tr><td><code>/docs/v1/*</code></td><td>Wildcard</td><td><code>/docs/v2/$1</code></td><td><span class="code-pill">302</span></td><td>214</td></tr>
+          <tr><td><code>/legacy-promo</code></td><td>Exact</td><td>—</td><td><span class="code-pill" style="background:#FCF0F1;color:#8A2424">410</span></td><td>63</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

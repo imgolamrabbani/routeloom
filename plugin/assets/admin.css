@@ -1,0 +1,52 @@
+.routeloom-wrap {
+  max-width: 1080px;
+}
+
+.rl-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.rl-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #dcdcde;
+  color: #1d2327;
+}
+
+.rl-badge-pro {
+  background: #2271b1;
+  color: #ffffff;
+}
+
+.rl-muted {
+  color: #646970;
+  font-size: 12px;
+}
+
+.rl-panel {
+  margin-top: 16px;
+}
+
+.rl-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.rl-code {
+  width: 100%;
+  min-height: 220px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  margin-top: 12px;
+  background: #f6f7f7;
+  padding: 10px;
+  border: 1px solid #c3c4c7;
+}

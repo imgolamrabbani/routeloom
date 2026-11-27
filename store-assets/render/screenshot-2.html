@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px; height: 800px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #14171F; color: #E2E8F0; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .topbar {
+    height: 54px; background: #1E293B; border-bottom: 1px solid #334155;
+    padding: 0 28px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .pro-tag { background: linear-gradient(90deg, #10B981, #22D3EE); color: #0F172A; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 4px; }
+  .split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; padding: 24px; flex: 1; }
+  .panel { background: #1E293B; border: 1px solid #334155; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .p-hdr { padding: 14px 18px; background: #243247; border-bottom: 1px solid #334155; font-weight: 700; display: flex; justify-content: space-between; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid #2D3B4E; }
+  th { color: #94A3B8; font-size: 11.5px; text-transform: uppercase; }
+  .btn-conv { background: #10B981; color: #06281E; padding: 4px 10px; border-radius: 5px; font-weight: 700; font-size: 11.5px; }
+  .tester { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .input-box { background: #0F172A; border: 1px solid #334155; border-radius: 8px; padding: 10px 14px; font-family: ui-monospace, monospace; font-size: 13px; color: #7DD3FC; }
+  .result-box { background: #0B1020; border: 1px solid #10B981; border-radius: 8px; padding: 14px; font-family: ui-monospace, monospace; font-size: 12.5px; color: #6EE7B7; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;font-weight:700">
+      <span>RouteLoom — 404 Ring-Buffer Monitor &amp; Regex Tester</span>
+      <span class="pro-tag">PRO</span>
+    </div>
+    <span style="color:#34D399;font-size:13px">● 18 / 500 Slots Used · Zero IP Logging</span>
+  </div>
+  <div class="split">
+    <div class="panel">
+      <div class="p-hdr"><span>Bounded 500-Entry 404 Monitor</span><span style="color:#94A3B8;font-size:12px">Constant Memory</span></div>
+      <table>
+        <thead><tr><th>Path</th><th>Hits</th><th>Last Seen</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><code>/wp-content/old-guide.pdf</code></td><td>48</td><td>2m ago</td><td><span class="btn-conv">Convert to 301</span></td></tr>
+          <tr><td><code>/product/legacy-widget</code></td><td>27</td><td>11m ago</td><td><span class="btn-conv">Convert to 301</span></td></tr>
+          <tr><td><code>/2023/10/launch-post</code></td><td>19</td><td>34m ago</td><td><span class="btn-conv">Convert to 301</span></td></tr>
+          <tr><td><code>/api/v1/deprecated</code></td><td>11</td><td>1h ago</td><td><span class="btn-conv">Convert to 301</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <div class="p-hdr"><span>Live Regex &amp; Query-Param Tester</span><span style="color:#67E8F9;font-size:12px">PCRE2</span></div>
+      <div class="tester">
+        <div style="font-size:12px;color:#94A3B8">Regex Pattern:</div>
+        <div class="input-box">^/shop/([a-z0-9-]+)\?ref=(.*)$</div>
+        <div style="font-size:12px;color:#94A3B8">Test URL:</div>
+        <div class="input-box">/shop/pro-kit?ref=newsletter</div>
+        <div class="result-box">
+          ✓ MATCHED (301 Permanent)<br />
+          Target: /store/pro-kit?utm_source=newsletter
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

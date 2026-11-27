@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — RouteLoom</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">⚡ RouteLoom</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="docs.html">Docs</a>
+        <a href="terms.html">Terms</a>
+        <button id="theme-toggle" class="theme-btn" type="button">Light Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <h1>Privacy Policy</h1>
+    <p><strong>Effective Date:</strong> November 27, 2026</p>
+    <p>RouteLoom operates on a strict <strong>zero-telemetry, zero-IP-logging</strong> architecture.</p>
+
+    <h2>1. Zero Telemetry &amp; Zero Visitor IP Logging</h2>
+    <p>RouteLoom does <strong>not</strong> log visitor IP addresses, cookies, or user-agent strings, and sends zero analytics or crash reports to external servers. The optional 404 Monitor stores only request paths, hit counts, and timestamps in a bounded 500-entry local ring buffer.</p>
+
+    <h2>2. Outbound Network Requests</h2>
+    <p>RouteLoom makes <strong>zero outbound network requests</strong> unless a site administrator explicitly activates a Polar.sh Pro license key, in which case it communicates only with <code>https://api.polar.sh/v1/customer-portal/license-keys/*</code>.</p>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 RouteLoom</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="docs.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

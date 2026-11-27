@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px; height: 800px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #14171F; color: #E2E8F0; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .topbar {
+    height: 54px; background: #1E293B; border-bottom: 1px solid #334155;
+    padding: 0 28px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .pro-tag { background: linear-gradient(90deg, #10B981, #22D3EE); color: #0F172A; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 4px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: 24px; flex: 1; }
+  .panel { background: #1E293B; border: 1px solid #334155; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .p-hdr { padding: 14px 18px; background: #243247; border-bottom: 1px solid #334155; font-weight: 700; display: flex; justify-content: space-between; }
+  pre { padding: 18px; font-family: ui-monospace, monospace; font-size: 12.5px; line-height: 1.65; color: #CBD5E1; background: #0B1020; flex: 1; }
+  .audit-list { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .audit-ok { background: #0F172A; border-left: 4px solid #10B981; border-radius: 8px; padding: 14px; font-size: 13px; }
+  .audit-warn { background: #0F172A; border-left: 4px solid #F59E0B; border-radius: 8px; padding: 14px; font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;font-weight:700">
+      <span>RouteLoom — Apache/Nginx Static Export &amp; Chain Auditor</span>
+      <span class="pro-tag">PRO</span>
+    </div>
+    <span style="color:#34D399;font-size:13px">Run Redirects Before PHP Boots</span>
+  </div>
+  <div class="split">
+    <div class="panel">
+      <div class="p-hdr"><span>Static Web Server Export</span><span style="color:#67E8F9;font-size:12px">.htaccess &amp; Nginx</span></div>
+      <pre># Apache .htaccess
+&lt;IfModule mod_rewrite.c&gt;
+  RewriteEngine On
+  RewriteRule ^old-pricing/?$ /pricing [R=301,L]
+  RewriteRule ^blog/(.*)$ /articles/$1 [R=301,L]
+&lt;/IfModule&gt;
+
+# Nginx Server Block
+location = /old-pricing { return 301 /pricing; }
+rewrite ^/blog/(.*)$ /articles/$1 permanent;</pre>
+    </div>
+    <div class="panel">
+      <div class="p-hdr"><span>Local Redirect Chain &amp; Loop Auditor</span><span style="color:#FBBF24;font-size:12px">12 rules scanned</span></div>
+      <div class="audit-list">
+        <div class="audit-warn">
+          <strong style="color:#FBBF24">⚠ Multi-Hop Chain Detected (2 hops)</strong>
+          <div style="font-family:ui-monospace,monospace;font-size:12px;margin-top:6px">/v1-docs → /docs → /documentation</div>
+          <div style="color:#94A3B8;font-size:12px;margin-top:4px">Collapse directly to /documentation to save 1 round-trip.</div>
+        </div>
+        <div class="audit-ok">
+          <strong style="color:#34D399">✓ Zero Redirect Loops</strong>
+          <div style="color:#94A3B8;font-size:12px;margin-top:4px">DFS cycle detector verified 0 circular rules.</div>
+        </div>
+        <div class="audit-ok">
+          <strong style="color:#34D399">✓ Zero Duplicate Sources</strong>
+          <div style="color:#94A3B8;font-size:12px;margin-top:4px">Every source pattern maps deterministically.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
