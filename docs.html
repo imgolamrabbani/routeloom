@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — RouteLoom</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">⚡ RouteLoom</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="docs.html">Docs</a>
+        <a href="privacy.html">Privacy</a>
+        <button id="theme-toggle" class="theme-btn" type="button">Light Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <h1>RouteLoom Documentation</h1>
+    <p class="lead">Zero-bloat 301/404 redirect &amp; migration manager for WordPress 6.2–6.7 (PHP 8.1–8.4).</p>
+
+    <h2>1. Installation</h2>
+    <ol>
+      <li>Upload <code>routeloom-1.0.0.zip</code> via <strong>WordPress Admin → Plugins → Add New → Upload Plugin</strong> (or install from WordPress.org).</li>
+      <li>Activate RouteLoom and open <strong>RouteLoom</strong> in the left admin menu.</li>
+      <li>Migrating from Simple 301 Redirects? Use the built-in CSV importer in one click.</li>
+    </ol>
+
+    <h2>2. Pro Features</h2>
+    <ul>
+      <li><strong>Regex &amp; Query Rules:</strong> Create PCRE2 regex redirects and test URLs live before saving.</li>
+      <li><strong>404 Ring-Buffer Monitor:</strong> Track top 404 paths in a bounded 500-entry IP-less ring buffer and convert any path to a 301 in one click.</li>
+      <li><strong>Apache/Nginx Static Export:</strong> Export ready-to-paste <code>.htaccess</code> and Nginx rules so redirects execute before PHP boots.</li>
+      <li><strong>Chain Auditor:</strong> Detect multi-hop chains, loops, and duplicate sources locally.</li>
+    </ul>
+
+    <h2>3. Polar.sh License Activation</h2>
+    <p>Open <strong>RouteLoom → License</strong> and paste your Polar.sh key. Keys are stored locally in <code>wp_options</code> with 72-hour silent re-validation and a <strong>14-day offline grace window</strong>.</p>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 RouteLoom</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

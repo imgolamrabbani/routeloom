@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RouteLoom — Zero-Bloat 301/404 Redirect &amp; Migration Manager for WordPress</title>
+  <meta name="description" content="Zero-bloat WordPress 301/302/307/410 redirect manager, slug-change watcher, pre-save loop guard, 500-entry IP-less 404 monitor, and Apache/Nginx static export." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span>⚡ RouteLoom</span></a>
+      <nav class="nav-links">
+        <a class="hide-sm" href="#features">Features</a>
+        <a class="hide-sm" href="#pricing">Pricing</a>
+        <a href="docs.html">Docs</a>
+        <a href="privacy.html">Privacy</a>
+        <button id="theme-toggle" class="theme-btn" type="button">Light Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="pill">● WordPress 6.2–6.7 · PHP 8.1–8.4 · Zero MySQL Bloat</div>
+        <h1>Zero-Bloat <span class="grad">301 / 404 Redirect</span> &amp; Migration Manager</h1>
+        <p class="lead">Stop bloating <code>wp_options</code> and MySQL with millions of redirect log rows. RouteLoom delivers exact &amp; wildcard redirects, auto-slug watching, pre-save loop protection, a 500-entry IP-less 404 ring buffer, and Apache/Nginx static export.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/imgolamrabbani/routeloom/releases/tag/v1.0.0" target="_blank" rel="noopener">Download WordPress Plugin (.zip)</a>
+          <a class="btn btn-secondary" href="docs.html">Read Docs</a>
+        </div>
+        <div class="trust-note">GPLv2+ · Zero Telemetry · Zero IP Logging · 1-Click Simple 301 Redirects CSV Import</div>
+      </div>
+
+      <div class="preview-card" aria-label="Interactive RouteLoom preview">
+        <div class="preview-tabs">
+          <button class="preview-tab active" type="button" data-snippet="rules">Redirect Rules</button>
+          <button class="preview-tab" type="button" data-snippet="loop">Loop Guard</button>
+          <button class="preview-tab" type="button" data-snippet="export">.htaccess / Nginx</button>
+        </div>
+        <pre id="preview-code" class="preview-code"># Exact &amp; Wildcard Redirects (Zero MySQL Table Bloat)
+/old-pricing      -&gt;  /pricing            [301 Permanent]
+/blog/*           -&gt;  /articles/$1        [301 Permanent]
+/docs/v1/*        -&gt;  /docs/v2/$1         [302 Temporary]
+/legacy-promo     -&gt;  (Gone)              [410 Gone]
+
+# Auto-Slug Watcher:
+# post_updated hook creates 301 automatically when a post slug changes.</pre>
+        <div class="preview-footer">
+          <span>RouteLoom Engine</span>
+          <span id="preview-status" class="status-badge">4 rules active · 0 extra MySQL tables</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2 class="section-title">Fast redirects without database bloat</h2>
+      <p class="section-sub">Built in strict PHP 8.1–8.4 with zero external JS frameworks, zero telemetry, and zero unbounded logging tables.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Exact &amp; Wildcard Redirects</h3>
+          <p>Unlimited 301, 302, 307, and 410 rules with fast matching and automatic post/page slug-change watching.</p>
+        </div>
+        <div class="card">
+          <h3>Pre-Save Loop Guard</h3>
+          <p>DFS cycle detection blocks circular redirect rules before they are saved, preventing infinite 301 loops.</p>
+        </div>
+        <div class="card">
+          <h3>1-Click CSV Migration</h3>
+          <p>Import and export clean CSVs—including one-click migration from legacy Simple 301 Redirects exports.</p>
+        </div>
+        <div class="card">
+          <h3>IP-Less 404 Ring Buffer</h3>
+          <p>Bounded 500-entry 404 Monitor with zero IP logging and constant memory footprint—convert any 404 to a 301 in one click.</p>
+        </div>
+        <div class="card">
+          <h3>Regex &amp; Query Rules</h3>
+          <p>Match complex URLs and query parameters with a live interactive regex tester right in WordPress Admin.</p>
+        </div>
+        <div class="card">
+          <h3>Apache &amp; Nginx Export</h3>
+          <p>Export static <code>.htaccess</code> and Nginx <code>return</code>/<code>rewrite</code> rules so redirects execute before PHP boots.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2 class="section-title">Simple, Honest Pricing</h2>
+      <p class="section-sub">Core 301/302/307/410 redirects, slug watching, loop guard, and CSV import/export are free forever. Upgrade for Regex rules, 404 Monitor, Server Export, and Chain Auditor.</p>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>RouteLoom Free</h3>
+          <div class="price-tag">$0 <span style="font-size:1rem;font-weight:500;color:var(--muted)">Forever</span></div>
+          <div class="price-sub">GPLv2+ · Zero telemetry · Unlimited rules.</div>
+          <ul class="price-list">
+            <li>✓ Unlimited 301/302/307/410 exact &amp; wildcard redirects</li>
+            <li>✓ Auto post/page slug-change watcher</li>
+            <li>✓ Pre-save DFS redirect-loop guard</li>
+            <li>✓ CSV import/export + Simple 301 Redirects migrator</li>
+          </ul>
+          <a class="btn btn-secondary" href="https://github.com/imgolamrabbani/routeloom/releases/tag/v1.0.0" target="_blank" rel="noopener">Download Free Plugin</a>
+        </div>
+
+        <div class="price-card featured">
+          <h3>RouteLoom Pro</h3>
+          <div class="price-tag">$24 <span style="font-size:1rem;font-weight:500;color:var(--muted)">Early Bird · $29 Perpetual (or $5/mo)</span></div>
+          <div class="price-sub">All v1.x updates · Up to 3 sites · 14-day offline grace</div>
+          <ul class="price-list">
+            <li>✓ Everything in Free Forever</li>
+            <li>✓ Regex &amp; query-parameter rules + live URL tester</li>
+            <li>✓ Bounded 500-entry IP-less 404 Monitor + 1-click 301</li>
+            <li>✓ Apache <code>.htaccess</code> &amp; Nginx static rule exporter</li>
+            <li>✓ Local redirect-chain &amp; multi-hop auditor</li>
+          </ul>
+          <div class="cta-row" style="margin-bottom:0">
+            <a class="btn btn-primary" href="https://polar.sh/bani" target="_blank" rel="noopener">Get Pro ($24 Early Bird)</a>
+            <a class="btn btn-secondary" href="https://polar.sh/bani" target="_blank" rel="noopener">$5/mo Option</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Free ($0 Forever)</th>
+              <th>Pro ($24 Early Bird / $29 Std / $5/mo)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Exact &amp; Wildcard 301/302/307/410 Redirects + Slug Watcher</td><td>Unlimited</td><td>Unlimited</td></tr>
+            <tr><td>Pre-Save Loop Guard + CSV / Simple 301 Migration</td><td>Full</td><td>Full</td></tr>
+            <tr><td>Regex &amp; Query-Param Rules + Live Tester (<code>regex_rules</code>)</td><td>—</td><td>Included</td></tr>
+            <tr><td>Bounded 500-Entry IP-Less 404 Monitor (<code>monitor_404</code>)</td><td>—</td><td>Included</td></tr>
+            <tr><td>Apache <code>.htaccess</code> &amp; Nginx Exporter (<code>server_export</code>)</td><td>—</td><td>Included</td></tr>
+            <tr><td>Local Multi-Hop Chain &amp; Loop Auditor (<code>chain_audit</code>)</td><td>—</td><td>Included</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="privacy-box">
+        <h2 style="margin-top:0">Privacy Promise: Zero Telemetry, Zero IP Logging</h2>
+        <p style="margin-bottom:0;color:var(--muted)">RouteLoom stores <strong>zero visitor IP addresses, zero user-agent logs, and zero telemetry</strong>. The 404 Monitor logs only paths and hit counts in a bounded 500-entry ring buffer. <a href="privacy.html">Read full Privacy Policy →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 RouteLoom · GPLv2+ WordPress Plugin</span>
+      <div class="footer-links">
+        <a href="docs.html">Documentation</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
