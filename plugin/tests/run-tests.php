@@ -91,6 +91,24 @@ $legacyImported = CsvMigrator::fromSimple301Option([
 ]);
 $assert(count($legacyImported) === 2 && $legacyImported[1]->matchType === 'wildcard', 'CsvMigrator converts Simple 301 Redirects map');
 
+// 4b. Auto-detecting multi-plugin CSV migrator (Redirection, Yoast/RankMath, Simple 301, malformed + loop guard)
+$redirectionCsv = "source,target,regex,code,hits\n/old-red,/new-red,0,301,12\n^/cat/([0-9]+)$,/category/$1,1,302,4\n/self,/self,0,301,0\n";
+$assert(CsvMigrator::detectFormat($redirectionCsv) === 'redirection', 'detectFormat identifies Redirection CSV');
+$redRes = CsvMigrator::importAuto($redirectionCsv);
+$assert($redRes['format'] === 'redirection' && count($redRes['rules']) === 2 && $redRes['skipped'] === 1, 'importAuto imports Redirection CSV and blocks self-loop');
+$assert($redRes['rules'][1]->matchType === 'regex' && $redRes['rules'][1]->statusCode === 302, 'importAuto preserves Redirection regex + status code');
+
+$yoastCsv = "Origin,Target,Type,Format\n/yoast-old,/yoast-new,301,plain\n/gone-url,,410,plain\n,missing-source,301,plain\n";
+$assert(CsvMigrator::detectFormat($yoastCsv) === 'yoast_rankmath', 'detectFormat identifies Yoast/RankMath CSV');
+$yoastRes = CsvMigrator::importAuto($yoastCsv);
+$assert($yoastRes['format'] === 'yoast_rankmath' && count($yoastRes['rules']) === 2 && $yoastRes['skipped'] === 1, 'importAuto imports Yoast/RankMath CSV and skips malformed rows');
+$assert($yoastRes['rules'][1]->statusCode === 410, 'importAuto supports 410 Gone in Yoast/RankMath CSV');
+
+$simpleCsv = "/simple-a,/simple-b\n/simple-wild/*,/dest/$1\n/bad-no-target,\n";
+$assert(CsvMigrator::detectFormat($simpleCsv) === 'simple_301', 'detectFormat falls back to simple_301');
+$simpleRes = CsvMigrator::importAuto($simpleCsv);
+$assert($simpleRes['format'] === 'simple_301' && count($simpleRes['rules']) === 2 && $simpleRes['skipped'] === 1, 'importAuto imports Simple 301 CSV and skips missing targets');
+
 // 5. ServerConfigExporter: Apache .htaccess & Nginx
 $htaccess = ServerConfigExporter::exportHtaccess($rules);
 $assert(str_contains($htaccess, 'RewriteEngine On') && str_contains($htaccess, '[R=301,L,QSA]') && str_contains($htaccess, '[G,L]'), 'ServerConfigExporter generates Apache .htaccess');

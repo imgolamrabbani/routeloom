@@ -95,6 +95,7 @@
           </select>
           <button type="submit" class="button button-primary">Add Redirect</button>
           <button type="button" id="rl-migrate-301" class="button">Import Simple 301 Redirects</button>
+          <button type="button" id="rl-import-auto" class="button">Auto-Import CSV (Redirection / Yoast / RankMath)</button>
           <button type="button" id="rl-export-csv" class="button">Export CSV</button>
         </form>
         <table class="widefat striped">
@@ -139,6 +140,22 @@
         try {
           const res = await api('migrate/simple-301', { method: 'POST' });
           state.message = `Imported ${res.imported} rule(s) from Simple 301 Redirects.`;
+          await loadAll();
+        } catch (err) {
+          state.message = err.message;
+          render();
+        }
+      });
+
+      document.getElementById('rl-import-auto')?.addEventListener('click', async () => {
+        const csv = window.prompt('Paste CSV from Redirection, Yoast SEO, RankMath, or Simple 301 Redirects:');
+        if (!csv) return;
+        try {
+          const res = await api('import/auto', {
+            method: 'POST',
+            body: JSON.stringify({ csv }),
+          });
+          state.message = `Auto-detected ${res.format}: imported ${res.imported} rule(s) (${res.skipped} skipped).`;
           await loadAll();
         } catch (err) {
           state.message = err.message;

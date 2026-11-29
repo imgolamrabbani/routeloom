@@ -4,7 +4,7 @@ Tags: 301 redirect, redirects, 404 monitor, seo, migration
 Requires at least: 6.2
 Tested up to: 6.7
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,9 @@ No. RouteLoom stores its optional 404 monitor in a bounded 500-entry FIFO/LRU ri
 Yes. Every file uses `declare(strict_types=1);` and modern PHP 8.1–8.4 typing with zero deprecated dynamic properties.
 
 == Changelog ==
+
+= 1.1.0 =
+* Added Free Auto-Detecting Multi-Plugin CSV Migrator (`POST /routeloom/v1/import/auto`) supporting Redirection (`source,target,regex,code,hits`), Yoast SEO / RankMath (`Origin,Target,Type`), and Simple 301 Redirects CSV headers in 1 click with built-in loop protection.
 
 = 1.0.0 =
 * Initial release: exact & wildcard 301/302/307/410 redirects, slug-change watcher, pre-save loop detector, CSV & Simple 301 Redirects migrator, bounded 500-entry 404 monitor, `.htaccess`/Nginx exporter, and chain auditor.

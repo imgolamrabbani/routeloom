@@ -76,6 +76,12 @@ final class RestController
             'permission_callback' => $perm,
         ]);
 
+        register_rest_route(self::REST_NAMESPACE, '/import/auto', [
+            'methods' => 'POST',
+            'callback' => [$this, 'importAutoCsv'],
+            'permission_callback' => $perm,
+        ]);
+
         register_rest_route(self::REST_NAMESPACE, '/export/server', [
             'methods' => 'GET',
             'callback' => [$this, 'exportServerConfig'],
@@ -240,6 +246,38 @@ final class RestController
         }
         RedirectHandler::saveRules($existing);
         return new \WP_REST_Response(['imported' => $added, 'errors' => $parsed['errors']], 200);
+    }
+
+    /** @return \WP_REST_Response|\WP_Error */
+    public function importAutoCsv(\WP_REST_Request $request): \WP_REST_Response|\WP_Error
+    {
+        $body = $request->get_json_params();
+        $csv = (string) ($body['csv'] ?? '');
+        if (trim($csv) === '') {
+            return new \WP_Error('routeloom_empty_csv', 'CSV content is empty.', ['status' => 400]);
+        }
+
+        $existing = RedirectHandler::loadRules();
+        $parsed = CsvMigrator::importAuto($csv, $existing);
+        $allowRegex = $this->featureGate->isAllowed(FeatureGate::FEATURE_REGEX_RULES);
+
+        $added = 0;
+        $skipped = $parsed['skipped'];
+        foreach ($parsed['rules'] as $rule) {
+            if ($rule->matchType === 'regex' && !$allowRegex) {
+                $skipped++;
+                continue;
+            }
+            $existing[] = $rule;
+            $added++;
+        }
+
+        RedirectHandler::saveRules($existing);
+        return new \WP_REST_Response([
+            'format' => $parsed['format'],
+            'imported' => $added,
+            'skipped' => $skipped,
+        ], 200);
     }
 
     /** @return \WP_REST_Response|\WP_Error */

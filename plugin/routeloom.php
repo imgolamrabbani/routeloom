@@ -3,7 +3,7 @@
  * Plugin Name:       RouteLoom — Zero-Bloat 301/404 Redirect & Migration Manager
  * Plugin URI:        https://imgolamrabbani.github.io/routeloom/
  * Description:       Zero-bloat 301/302/307/410 redirect manager for WordPress. Strict PHP 8.4, pre-save loop guard, slug-change watcher, bounded 500-entry 404 ring buffer, and .htaccess/Nginx exporter.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.2
  * Requires PHP:      8.1
  * Author:            CaliberHTTP Studio
@@ -19,7 +19,7 @@ if (!defined('ABSPATH') && PHP_SAPI !== 'cli') {
     exit;
 }
 
-define('ROUTELOOM_VERSION', '1.0.0');
+define('ROUTELOOM_VERSION', '1.1.0');
 define('ROUTELOOM_PLUGIN_DIR', __DIR__);
 
 spl_autoload_register(static function (string $class): void {
